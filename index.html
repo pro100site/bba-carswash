@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBA Carswash — круглосуточная автомойка самообслуживания в Алматы</title>
+<meta name="description" content="BBA Carswash на улице Барыс, 89 в Алматы: автомойка самообслуживания 24/7. Бесконтактная мойка, пена, воск и пылесос. Без записи и выходных. 4,4 в 2ГИС — 17 оценок.">
+<link rel="canonical" href="https://pro100site.github.io/bba-carswash/">
+<meta name="theme-color" content="#08110F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:site_name" content="BBA Carswash">
+<meta property="og:title" content="BBA Carswash — мойка самообслуживания 24/7 на Барыс, 89">
+<meta property="og:description" content="Круглосуточная автомойка самообслуживания в Алатауском районе Алматы. Моешь сам в своём темпе: пена, воск, пылесос. 4,4 в 2ГИС.">
+<meta property="og:url" content="https://pro100site.github.io/bba-carswash/">
+<meta property="og:image" content="https://pro100site.github.io/bba-carswash/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#08110F;color:#EAF5F0;font-family:'Golos Text',system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.display{font-family:'Oswald',system-ui,sans-serif;font-weight:700;line-height:1;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(2.5rem,12.5vw,4.8rem);text-transform:uppercase}
+h2{font-size:clamp(1.65rem,6.8vw,2.55rem);text-transform:uppercase;margin-top:10px}
+h3{font-size:clamp(1.1rem,4.4vw,1.3rem);text-transform:uppercase;letter-spacing:.02em}
+p{margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(8,17,15,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(234,245,240,.12)}
+.hd-in{display:flex;align-items:center;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;overflow:hidden;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#4BF0A8,#159B6B);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mark svg{width:20px;height:20px;display:block}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;line-height:1;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:10px;line-height:1.3;color:#93AEA4;letter-spacing:.04em;text-transform:uppercase;display:none;white-space:nowrap}
+@media(min-width:700px){.brand-sub{display:block}.brand-name{font-size:18px}}
+.hd-tel{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:42px;padding:0 11px;border-radius:999px;background:#4BF0A8;color:#06231A;font-weight:700;font-size:12.5px;text-decoration:none;white-space:nowrap}
+.hd-tel svg{width:16px;height:16px;flex:none}
+.hd-tel .num{display:none}
+@media(min-width:720px){.hd-tel .num{display:inline}.hd-tel{padding:0 14px}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:#0A1714}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,15,.55) 0%,rgba(8,17,15,.88) 62%,#08110F 100%)}
+.hero-in{position:relative;display:grid;gap:24px;padding-top:28px;padding-bottom:10px}
+.kick{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 12px;border-radius:8px;background:rgba(75,240,168,.1);border:1px solid rgba(75,240,168,.35);font-size:12px;font-weight:600;letter-spacing:.02em;color:#9FF6D1}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:#4BF0A8;flex:none;box-shadow:0 0 10px #4BF0A8}
+.hero h1{margin:14px 0 14px;overflow-wrap:break-word}
+.hero h1 em{font-style:normal;color:#4BF0A8}
+.lead{color:#B9CCC4;font-size:clamp(.98rem,4vw,1.07rem);max-width:34em}
+.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 18px;font-size:13px}
+.rstar{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:#FFC24B;color:#1A1305;font-weight:800}
+.rmut{color:#93AEA4}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border-radius:12px;border:1.5px solid transparent;text-decoration:none;font-weight:700;font-size:15px;text-align:center}
+.btn-wa{background:#4BF0A8;color:#06231A}
+.btn-call{background:rgba(234,245,240,.06);border-color:rgba(234,245,240,.28);color:#EAF5F0}
+/* board */
+.board{position:relative;background:rgba(9,22,19,.9);border:1px solid rgba(75,240,168,.32);border-radius:18px;padding:18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);align-self:start}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9FF6D1}
+.open{display:inline-flex;align-items:center;gap:6px}
+.open i{width:8px;height:8px;border-radius:50%;background:#4BF0A8;box-shadow:0 0 10px #4BF0A8;display:inline-block}
+.clock{margin:14px 0 4px;font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(4.2rem,22vw,6.4rem);line-height:.9;letter-spacing:.01em;color:#EAF5F0}
+.clock b{color:#4BF0A8;font-weight:700}
+.blabel{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93AEA4}
+.brows{margin-top:14px;border-top:1px solid rgba(234,245,240,.12)}
+.brow{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid rgba(234,245,240,.1);font-size:14px}
+.brow span{color:#B9CCC4}
+.brow b{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:#EAF5F0;text-align:right}
+.bnote{margin-top:12px;font-size:12px;line-height:1.5;color:#93AEA4}
+/* sections */
+section{padding:46px 0 0}
+.lb{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4BF0A8}
+.lb::before{content:"";width:24px;height:1px;background:#4BF0A8;flex:none}
+.sub{color:#B9CCC4;margin-top:12px;max-width:46em;font-size:15px}
+/* post rows */
+.rows{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 14px;border-radius:14px;background:#0E1D19;border:1px solid rgba(234,245,240,.1)}
+.rnum{width:44px;height:44px;border-radius:10px;background:rgba(75,240,168,.12);color:#4BF0A8;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center}
+.rttl{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(1.05rem,4.4vw,1.22rem);text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
+.rdesc{margin-top:5px;color:#B9CCC4;font-size:14px;line-height:1.55}
+.morecard{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(234,245,240,.2);color:#93AEA4;font-size:13px;line-height:1.6}
+.morecard b{color:#EAF5F0}
+@media(min-width:820px){.rows{grid-template-columns:1fr 1fr;gap:12px}}
+/* week band */
+.band{margin-top:46px;background:#0E1D19;border-top:1px solid rgba(75,240,168,.25);border-bottom:1px solid rgba(75,240,168,.25);padding:26px 0}
+.band-in{display:grid;gap:18px}
+.bigtime{font-family:'JetBrains Mono',monospace;font-size:clamp(1.9rem,9vw,3.1rem);line-height:1;color:#4BF0A8;letter-spacing:-.01em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px}
+.day{padding:9px 0;border-radius:8px;background:rgba(75,240,168,.1);border:1px solid rgba(75,240,168,.28);text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:#D9F7E9}
+.day b{display:block;font-size:14px;color:#4BF0A8;margin-top:2px}
+.band p{color:#B9CCC4;font-size:14.5px;max-width:42em}
+@media(min-width:860px){.band-in{grid-template-columns:auto 1fr;align-items:center;gap:34px}}
+/* gallery */
+.gal{display:grid;gap:10px;margin-top:20px}
+.gcell{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#0E1D19;aspect-ratio:4/3}
+.gcell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcell figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;background:rgba(8,17,15,.82);color:#D9F7E9;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.01em}
+@media(min-width:680px){.gal{grid-template-columns:1fr 1fr}}
+/* reviews */
+.rgrid{display:grid;gap:10px;margin-top:20px}
+.rev{padding:18px 16px;border-radius:14px;background:#0E1D19;border:1px solid rgba(234,245,240,.1)}
+.stars{color:#FFC24B;letter-spacing:2px;font-size:12px}
+.rev q{display:block;quotes:none;margin-top:8px;font-size:15.5px;line-height:1.5;color:#EAF5F0}
+.rev q::before{content:"«"}
+.rev q::after{content:"»"}
+.rev .who{display:block;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#93AEA4}
+@media(min-width:820px){.rgrid{grid-template-columns:repeat(3,1fr)}}
+/* contacts */
+.cgrid{display:grid;gap:16px;margin-top:22px}
+.cinfo{display:grid;gap:1px;background:rgba(234,245,240,.1);border:1px solid rgba(234,245,240,.1);border-radius:16px;overflow:hidden;margin:0}
+.crow{padding:13px 15px;background:#0E1D19}
+.crow dt{margin:0 0 .28rem;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#93AEA4}
+.crow dd{margin:0;font-size:15.5px;font-weight:600;line-height:1.45;word-break:break-word;min-width:0}
+.crow dd a{color:#4BF0A8;text-decoration:none}
+.crow dd a+a{display:block;margin-top:2px}
+#map{height:300px;border-radius:16px;overflow:hidden;background:#0E1D19;border:1px solid rgba(234,245,240,.12)}
+.leaflet-container{font:inherit}
+/* final */
+.final{margin-top:46px;padding:40px 0 42px;background:linear-gradient(135deg,#123326 0%,#0A1B16 70%);position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,rgba(75,240,168,.06) 0 1px,transparent 1px 46px)}
+.final .wrap{position:relative}
+.final .lb{color:#4BF0A8}
+.final .lb::before{background:#4BF0A8}
+.final h2{color:#fff}
+.final p{margin-top:12px;font-size:15px;max-width:38em;color:#B9CCC4}
+.final .cta{max-width:520px;margin-top:18px}
+.final .btn-wa{background:#FFC24B;color:#1A1305}
+.final .btn-call{background:transparent;border-color:rgba(234,245,240,.4);color:#EAF5F0}
+/* footer + sticky */
+.ft{background:#060D0B;border-top:1px solid rgba(234,245,240,.08);padding:20px 0 96px;font-size:12.5px;color:#93AEA4}
+.ft-in{display:flex;flex-direction:column;gap:8px}
+.ft .made{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;color:#4BF0A8}
+@media(min-width:760px){.ft{padding-bottom:26px}.ft-in{flex-direction:row;justify-content:space-between;align-items:center}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 12px;background:linear-gradient(180deg,rgba(8,17,15,0),rgba(8,17,15,.96) 34%);transform:translateY(130%);transition:transform .22s ease;pointer-events:none}
+.sticky.on{transform:translateY(0);pointer-events:auto}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px}
+.sticky .s1{background:#4BF0A8;color:#06231A}
+.sticky .s2{background:rgba(234,245,240,.06);border:1.5px solid rgba(234,245,240,.24);color:#EAF5F0}
+@media(min-width:760px){.sticky{display:none}}
+@media(min-width:900px){
+  .hero-in{grid-template-columns:1.06fr .94fr;gap:40px;align-items:start;padding-top:38px}
+  .cgrid{grid-template-columns:1fr 1fr;align-items:stretch}
+  #map{height:100%;min-height:420px}
+  .final h2{font-size:clamp(2rem,3.8vw,3.1rem)}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap hd-in">
+  <a class="brand" href="#top" aria-label="BBA Carswash — на главную"><span class="mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 3c3.4 4.2 5.6 6.9 5.6 9.9A5.6 5.6 0 0 1 6.4 12.9C6.4 9.9 8.6 7.2 12 3z" fill="#06231A"/></svg></span><span class="brand-txt"><span class="brand-name">BBA CARSWASH</span><span class="brand-sub">самообслуживание · 24/7</span></span></a>
+  <a class="hd-tel" href="tel:+77072105888"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l1.5-3.5-4-2-2 2c-2.5-1.2-5.8-4.5-7-7l2-2-2-4L4 5z"/></svg><span class="num">+7 707 210 58 88</span></a>
+</div></header>
+<main id="top">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="img/hero.jpg" width="1040" height="780" alt=""></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="kick">Алатауский район · Барыс, 89</span>
+      <h1>Мой сам.<br>В любое<br><em>время</em></h1>
+      <p class="lead">BBA Carswash — автомойка самообслуживания на улице Барыс, 89. Круглосуточно, без записи и выходных: приехал, оплатил на посту и помыл машину сам.</p>
+      <div class="rate"><span class="rstar">★ 4,4 в 2ГИС</span><span class="rmut">17 оценок · работает 24/7</span></div>
+      <div class="cta"><a class="btn btn-wa" href="https://wa.me/77072105888" rel="noopener">Написать в WhatsApp</a><a class="btn btn-call" href="tel:+77072105888">Позвонить</a></div>
+    </div>
+    <aside class="board" aria-label="Табло автомойки BBA Carswash">
+      <div class="board-top"><span class="open"><i></i>Открыто</span><span>Барыс, 89</span></div>
+      <div class="clock">24<b>/</b>7</div>
+      <span class="blabel">без выходных · без записи</span>
+      <div class="brows">
+        <div class="brow"><span>Формат</span><b>самообслуживание</b></div>
+        <div class="brow"><span>Заезд</span><b>в любой час</b></div>
+        <div class="brow"><span>Оплата</span><b>карта · наличные</b></div>
+        <div class="brow"><span>Тариф</span><b>на посту</b></div>
+      </div>
+      <p class="bnote">Точный тариф и наличие свободного поста уточняйте по телефону или в WhatsApp.</p>
+    </aside>
+  </div>
+</section>
+<section class="post"><div class="wrap">
+  <span class="lb">На посту</span>
+  <h2>Что есть для мойки</h2>
+  <p class="sub">Всё, что нужно, чтобы помыть машину самому — от пены до пылесоса. Работает круглосуточно.</p>
+  <ul class="rows"><li class="row"><span class="rnum">01</span><div><div class="rttl">Бесконтактная мойка</div><p class="rdesc">Аппарат высокого давления и пена: моешь сам, в своём темпе и без чужой очереди.</p></div></li><li class="row"><span class="rnum">02</span><div><div class="rttl">Пена и воск</div><p class="rdesc">Пена, воск и автохимия на посту — гости 2ГИС хвалят напор воды и качество пены.</p></div></li><li class="row"><span class="rnum">03</span><div><div class="rttl">Пылесос</div><p class="rdesc">Пылесос для салона и ковриков — можно привести в порядок и внутри.</p></div></li><li class="row"><span class="rnum">04</span><div><div class="rttl">Тёплый бокс</div><p class="rdesc">Закрытая тёплая мойка: в отзывах пишут, что мыться можно и в холод.</p></div></li></ul>
+  <p class="morecard"><b>В карточке 2ГИС также указаны:</b> химчистка салона, мойка двигателя, мойка днища, полировка кузова, зал ожидания. Наличие и стоимость уточняйте на месте.</p>
+</div></section>
+<div class="band"><div class="wrap band-in">
+  <div>
+    <div class="bigtime">00:00 — 24:00</div>
+    <span class="blabel">ежедневно</span>
+  </div>
+  <div class="days"><span class="day">Пн<b>24</b></span><span class="day">Вт<b>24</b></span><span class="day">Ср<b>24</b></span><span class="day">Чт<b>24</b></span><span class="day">Пт<b>24</b></span><span class="day">Сб<b>24</b></span><span class="day">Вс<b>24</b></span></div>
+  <p>Мойка не закрывается: заехать можно ночью, ранним утром или в праздник. Без записи и администратора — всё на посту.</p>
+</div></div>
+<section class="shots"><div class="wrap">
+  <span class="lb">С поста</span>
+  <h2>Как выглядит мойка</h2>
+  <div class="gal">
+    <figure class="gcell"><img src="img/foam.jpg" width="760" height="570" alt="Пена на кузове автомобиля на посту самообслуживания"><figcaption>Пена на кузове</figcaption></figure>
+    <figure class="gcell"><img src="img/rinse.jpg" width="760" height="570" alt="Мойка колеса аппаратом высокого давления"><figcaption>Напор воды на колесе</figcaption></figure>
+  </div>
+</div></section>
+<section class="revs"><div class="wrap">
+  <span class="lb">Отзывы</span>
+  <h2>Что говорят в 2ГИС</h2>
+  <div class="rgrid"><article class="rev"><span class="stars" aria-hidden="true">★★★★★</span><q>Пена отличная, смывает грязь на раз, напор воды хороший. Чистая территория и автохимия.</q><span class="who">гость 2ГИС · оценка 5</span></article><article class="rev"><span class="stars" aria-hidden="true">★★★★★</span><q>Отличная тёплая мойка — теперь буду мыть только там.</q><span class="who">гость 2ГИС · оценка 5</span></article><article class="rev"><span class="stars" aria-hidden="true">★★★★★</span><q>Постоянный клиент, никаких жалоб, всё идеально.</q><span class="who">гость 2ГИС · оценка 5</span></article></div>
+</div></section>
+<section id="contacts"><div class="wrap">
+  <span class="lb">Контакты</span>
+  <h2>Барыс, 89 — найти</h2>
+  <div class="cgrid">
+    <dl class="cinfo">
+      <div class="crow"><dt>Адрес</dt><dd>улица Барыс, 89<br>Алатауский район, Алматы, 040707</dd></div>
+      <div class="crow"><dt>Телефоны</dt><dd><a href="tel:+77072105888">+7 707 210 58 88</a><a href="tel:+77027222216">+7 702 722 22 16</a></dd></div>
+      <div class="crow"><dt>WhatsApp</dt><dd><a href="https://wa.me/77072105888" rel="noopener">Написать в WhatsApp</a></dd></div>
+      <div class="crow"><dt>Часы работы</dt><dd>Круглосуточно, ежедневно — 00:00–24:00</dd></div>
+      <div class="crow"><dt>Оплата</dt><dd>Карта, наличные, банковский перевод</dd></div>
+      <div class="crow"><dt>2ГИС</dt><dd><a href="https://2gis.kz/almaty/firm/70000001041156696" rel="noopener">Карточка фирмы</a></dd></div>
+    </dl>
+    <div id="map" role="img" aria-label="Карта: улица Барыс, 89, Алматы"></div>
+  </div>
+</div></section>
+<section class="final"><div class="wrap">
+  <span class="lb">Заезжайте</span>
+  <h2>Барыс, 89.<br>Открыто круглосуточно</h2>
+  <p>Позвоните или напишите в WhatsApp — подскажем тариф и свободен ли пост. Или просто приезжайте в любое время.</p>
+  <div class="cta"><a class="btn btn-wa" href="https://wa.me/77072105888" rel="noopener">Написать в WhatsApp</a><a class="btn btn-call" href="tel:+77072105888">Позвонить</a></div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap ft-in">
+  <span>BBA Carswash · улица Барыс, 89, Алматы · 24/7</span>
+  <a class="made" href="https://fntai.org" target="_blank" rel="noopener">Сайт сделан бесплатно · FNT AI</a>
+</div></footer>
+<div class="sticky" id="sticky"><a class="s1" href="https://wa.me/77072105888" rel="noopener">WhatsApp</a><a class="s2" href="tel:+77072105888">Позвонить</a></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var map = L.map('map',{scrollWheelZoom:false}).setView([43.346829,76.847983],16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  L.marker([43.346829,76.847983]).addTo(map).bindPopup('<b>BBA Carswash</b><br>улица Барыс, 89 · 24/7');
+  var st = document.getElementById('sticky');
+  function onScroll(){ st.classList.toggle('on', window.scrollY > window.innerHeight*0.7); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"BBA Carswash — круглосуточная автомойка самообслуживания в Алматы": "BBA Carswash — Алматыдағы тәулік бойы өзіне-өзі қызмет көрсететін автожуу", "самообслуживание · 24/7": "өзіне-өзі қызмет · 24/7", "Алатауский район · Барыс, 89": "Алатау ауданы · Барыс, 89", "Мой сам.": "Өзің жу.", "В любое": "Кез келген", "время": "уақытта", "BBA Carswash — автомойка самообслуживания на улице Барыс, 89. Круглосуточно, без записи и выходных: приехал, оплатил на посту и помыл машину сам.": "BBA Carswash — Барыс көшесі, 89 мекенжайындағы өзіне-өзі қызмет көрсететін автожуу. Тәулік бойы, жазылусыз және демалыссыз: келіп, постта төлеп, көлігіңді өзің жуасың.", "★ 4,4 в 2ГИС": "★ 2ГИС-те 4,4", "17 оценок · работает 24/7": "17 баға · тәулік бойы жұмыс істейді", "Написать в WhatsApp": "WhatsApp-қа жазу", "Позвонить": "Қоңырау шалу", "Открыто": "Ашық", "Барыс, 89": "Барыс, 89", "без выходных · без записи": "демалыссыз · жазылусыз", "Формат": "Формат", "самообслуживание": "өзіне-өзі қызмет", "Заезд": "Кіру", "в любой час": "кез келген сағатта", "Оплата": "Төлем", "карта · наличные": "карта · қолма-қол", "Тариф": "Тариф", "на посту": "постта", "Точный тариф и наличие свободного поста уточняйте по телефону или в WhatsApp.": "Нақты тарифті және бос посттың бар-жоғын телефон немесе WhatsApp арқылы нақтылаңыз.", "На посту": "Постта", "Что есть для мойки": "Жууға не бар", "Всё, что нужно, чтобы помыть машину самому — от пены до пылесоса. Работает круглосуточно.": "Көлікті өзің жууға қажеттінің бәрі — көбіктен шаңсорғышқа дейін. Тәулік бойы жұмыс істейді.", "Бесконтактная мойка": "Байланыссыз жуу", "Аппарат высокого давления и пена: моешь сам, в своём темпе и без чужой очереди.": "Жоғары қысымды аппарат пен көбік: өз қарқыныңмен жуасың, біреудің кезегін күтпейсің.", "Пена и воск": "Көбік және балауыз", "Пена, воск и автохимия на посту — гости 2ГИС хвалят напор воды и качество пены.": "Постта көбік, балауыз және автохимия — 2ГИС қонақтары судың қысымы мен көбіктің сапасын мақтайды.", "Пылесос": "Шаңсорғыш", "Пылесос для салона и ковриков — можно привести в порядок и внутри.": "Салон мен кілемшелерге арналған шаңсорғыш — ішін де ретке келтіруге болады.", "Тёплый бокс": "Жылы бокс", "Закрытая тёплая мойка: в отзывах пишут, что мыться можно и в холод.": "Жабық жылы автожуу: пікірлерде суықта да жууға болатыны жазылған.", "В карточке 2ГИС также указаны:": "2ГИС карточкасында сондай-ақ көрсетілген:", "химчистка салона, мойка двигателя, мойка днища, полировка кузова, зал ожидания. Наличие и стоимость уточняйте на месте.": "салонды химиялық тазалау, қозғалтқышты жуу, түбін жуу, шанақты полировкалау, күту залы. Барын және құнын орнында нақтылаңыз.", "ежедневно": "күн сайын", "Пн": "Дс", "Вт": "Сс", "Ср": "Ср", "Чт": "Бс", "Пт": "Жм", "Сб": "Сб", "Вс": "Жс", "Мойка не закрывается: заехать можно ночью, ранним утром или в праздник. Без записи и администратора — всё на посту.": "Жуухана жабылмайды: түнде, таңертең ерте немесе мерекеде кіруге болады. Жазылусыз және әкімшісіз — бәрі постта.", "С поста": "Посттан", "Как выглядит мойка": "Жуухана қалай көрінеді", "Пена на кузове": "Шанақтағы көбік", "Напор воды на колесе": "Дөңгелектегі су қысымы", "Отзывы": "Пікірлер", "Что говорят в 2ГИС": "2ГИС-те не дейді", "Пена отличная, смывает грязь на раз, напор воды хороший. Чистая территория и автохимия.": "Көбік керемет, кірді бірден жуып тастайды, судың қысымы жақсы. Аумақ таза және автохимия бар.", "гость 2ГИС · оценка 5": "2ГИС қонағы · 5 баға", "Отличная тёплая мойка — теперь буду мыть только там.": "Керемет жылы автожуу — енді тек сонда жуатын боламын.", "Постоянный клиент, никаких жалоб, всё идеально.": "Тұрақты клиентпін, ешқандай шағым жоқ, бәрі тамаша.", "Контакты": "Байланыс", "Барыс, 89 — найти": "Барыс, 89 — қалай жету", "Адрес": "Мекенжай", "улица Барыс, 89": "Барыс көшесі, 89", "Алатауский район, Алматы, 040707": "Алатау ауданы, Алматы, 040707", "Телефоны": "Телефондар", "Часы работы": "Жұмыс уақыты", "Круглосуточно, ежедневно — 00:00–24:00": "Тәулік бойы, күн сайын — 00:00–24:00", "Карта, наличные, банковский перевод": "Карта, қолма-қол, банк аударымы", "2ГИС": "2ГИС", "Карточка фирмы": "Фирма карточкасы", "Заезжайте": "Келіңіз", "Барыс, 89.": "Барыс, 89.", "Открыто круглосуточно": "Тәулік бойы ашық", "Позвоните или напишите в WhatsApp — подскажем тариф и свободен ли пост. Или просто приезжайте в любое время.": "Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз — тарифті және пост бос па, соны айтамыз. Немесе кез келген уақытта келе беріңіз.", "BBA Carswash · улица Барыс, 89, Алматы · 24/7": "BBA Carswash · Барыс көшесі, 89, Алматы · 24/7", "Сайт сделан бесплатно · FNT AI": "Сайт тегін жасалды · FNT AI", "BBA Carswash — на главную": "BBA Carswash — басты бетке", "Табло автомойки BBA Carswash": "BBA Carswash автожууының таблосы", "Пена на кузове автомобиля на посту самообслуживания": "Өзіне-өзі қызмет постындағы көлік шанағындағы көбік", "Мойка колеса аппаратом высокого давления": "Жоғары қысымды аппаратпен дөңгелекті жуу", "Карта: улица Барыс, 89, Алматы": "Карта: Барыс көшесі, 89, Алматы"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+  var TITLE0 = document.title;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    document.title = DICT[document.title.trim()] || TITLE0;
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      document.title = TITLE0;
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
